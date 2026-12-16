@@ -1,0 +1,12 @@
+# AgentLaunch Workflow Factory
+
+> Production-tested, self-hosted n8n workflow kits for freelancers and AI agencies.
+> Storefront: https://anoops.gumroad.com
+
+## Products
+
+- **Instant Webhook-to-Sheets Lead Logger (Free n8n)** ($0+): Captures form/webhook leads, validates email, logs to Google Sheets. Stack: Webhook, Set, Code, ErrorTrigger. URL: https://anoops.gumroad.com/l/webhook-to-sheets-free
+- **WhatsApp GST Invoice & UPI Reminder n8n Kit** (INR 999): Computes per-line CGST/SGST/IGST, generates `upi://pay` links, logs to Google Sheets, sends Meta-approved WhatsApp reminders. Stack: Webhook, Code, Google Sheets, HTTP Request, Telegram. URL: https://anoops.gumroad.com/l/whatsapp-gst-upi-n8n
+- **Client-Safe n8n Parameter Portal (Sheets UI)** ($19): Zero-hosting Google Sheets Control Panel for n8n agencies with validation and fallbacks. Stack: ExecuteWorkflowTrigger, Google Sheets, Code, ErrorTrigger. URL: https://anoops.gumroad.com/l/n8n-sheets-parameter-portal
+- **5-Second Client Onboarding n8n Pipeline** ($24): Automates client onboarding from Tally/Typeform to Notion, Google Drive, and welcome emails. Stack: Webhook, Set, Code, ErrorTrigger. URL: https://anoops.gumroad.com/l/client-onboarding-n8n
+- **n8n Agency Maintenance & Error-Alerting Retainer Kit** ($29, Draft): Error Trigger + SLA & Retainer Pricing Calculator for recurring agency retainers. Stack: ErrorTrigger, Code, Telegram. URL: https://anoops.gumroad.com/l/agency-error-alerting-n8n

@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "webhook-to-sheets-free",
+    "title": "Instant Webhook-to-Sheets Lead Logger (Free n8n)",
+    "price_usd": 0,
+    "category": "Software Development",
+    "nodes": ["Webhook", "Set", "Code", "ErrorTrigger"],
+    "pain_point": "Silent webhook failures dropping inbound form leads",
+    "gumroad_url": "https://anoops.gumroad.com/l/webhook-to-sheets-free",
+    "setup_minutes": 5
+  },
+  {
+    "slug": "whatsapp-gst-upi-n8n",
+    "title": "WhatsApp GST Invoice & UPI Reminder n8n Kit",
+    "price_usd": 12,
+    "category": "Software Development",
+    "nodes": ["Webhook", "Code", "Google Sheets", "HTTP Request", "Telegram", "ScheduleTrigger", "ErrorTrigger"],
+    "pain_point": "Manual GST math and awkward WhatsApp payment chasing",
+    "gumroad_url": "https://anoops.gumroad.com/l/whatsapp-gst-upi-n8n",
+    "setup_minutes": 15
+  },
+  {
+    "slug": "n8n-sheets-parameter-portal",
+    "title": "Client-Safe n8n Parameter Portal (Sheets UI)",
+    "price_usd": 19,
+    "category": "Software Development",
+    "nodes": ["ExecuteWorkflowTrigger", "Google Sheets", "Code", "ErrorTrigger", "Telegram"],
+    "pain_point": "Clients breaking n8n workflows when editing prompts or recipients",
+    "gumroad_url": "https://anoops.gumroad.com/l/n8n-sheets-parameter-portal",
+    "setup_minutes": 10
+  },
+  {
+    "slug": "client-onboarding-n8n",
+    "title": "5-Second Client Onboarding n8n Pipeline",
+    "price_usd": 24,
+    "category": "Software Development",
+    "nodes": ["Webhook", "Set", "Code", "ErrorTrigger"],
+    "pain_point": "Manual folder, Notion board, and welcome email creation per client",
+    "gumroad_url": "https://anoops.gumroad.com/l/client-onboarding-n8n",
+    "setup_minutes": 10
+  },
+  {
+    "slug": "agency-error-alerting-n8n",
+    "title": "n8n Agency Maintenance & Error-Alerting Retainer Kit",
+    "price_usd": 29,
+    "category": "Software Development",
+    "nodes": ["ErrorTrigger", "Code", "Telegram"],
+    "pain_point": "Silent workflow failures and lack of recurring agency retainers",
+    "gumroad_url": "https://anoops.gumroad.com/l/agency-error-alerting-n8n",
+    "setup_minutes": 5
+  }
+]
