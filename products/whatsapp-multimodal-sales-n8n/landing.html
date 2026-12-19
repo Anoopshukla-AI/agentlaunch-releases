@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Multimodal AI Sales Closer n8n Kit — Production n8n Workflow Kit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 antialiased">
+<div id="app-root" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 antialiased">
+
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="https://anoops.gumroad.com" class="font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        AgentLaunch
+      </a>
+      <nav class="hidden sm:flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <a href="#roi" class="hover:text-emerald-600 dark:hover:text-emerald-400">ROI Calculator</a>
+        <a href="#preview" class="hover:text-emerald-600 dark:hover:text-emerald-400">Live Preview</a>
+        <a href="#pricing" class="hover:text-emerald-600 dark:hover:text-emerald-400">Pricing</a>
+        <a href="#fit" class="hover:text-emerald-600 dark:hover:text-emerald-400">Prerequisites</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">
+          ☀️/🌙
+        </button>
+        <button data-gumroad-action="buy" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-sm">
+          Get Kit (<span data-gumroad-field="price">$29</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+    <!-- Hero Section -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold tracking-wide">
+          VERIFIED ON N8N 2.17+ • PRODUCTION-READY SYSTEM
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          WhatsApp Multimodal AI Sales Closer n8n Kit
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Self-hosted n8n workflow with central CONFIG node, deduplication, structured LLM JSON scoring, retry/backoff, and Telegram error alerts.
+        </p>
+
+        <!-- Spec Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Nodes</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">13 Nodes</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Setup Time</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">5 Mins</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Handling</div>
+            <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">Built-In</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Price</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5" data-gumroad-field="price">$29</div>
+          </div>
+        </div>
+
+        <div class="pt-2 space-y-2">
+          <button data-gumroad-action="buy" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition shadow-lg shadow-emerald-600/20">
+            Download Production Kit — <span data-gumroad-field="price">$29</span>
+          </button>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            Instant .ZIP download • Tested on n8n 2.17+ • Zero monthly retainer
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
+          <img src="https://public-files.gumroad.com/1dc9kpj8wplx0tebm0lhk849dri1" alt="WhatsApp Multimodal AI Sales Closer n8n Kit" class="w-full aspect-video object-cover" />
+          <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+            <span>Includes: <code>workflow.json</code> + PDF Guide</span>
+            <span class="font-semibold text-emerald-600 dark:text-emerald-400">Mock JSON Included</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Interactive ROI Calculator -->
+    <section id="roi" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Interactive ROI Calculator</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">How much is manual work costing you?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Adjust your weekly volume and hourly rate to see your payback time.</p>
+        </div>
+
+        <div class="flex-1 grid sm:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="roi-tasks">Manual tasks / week</label>
+              <span id="roi-tasks-val" class="text-emerald-600 dark:text-emerald-400">40 tasks</span>
+            </div>
+            <input id="roi-tasks" type="range" min="5" max="250" value="40" oninput="calcROI()" class="w-full accent-emerald-600 cursor-pointer" />
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="roi-rate">Hourly value ($)</label>
+              <span id="roi-rate-val" class="text-emerald-600 dark:text-emerald-400">$50/hr</span>
+            </div>
+            <input id="roi-rate" type="range" min="15" max="250" value="50" oninput="calcROI()" class="w-full accent-emerald-600 cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-4 items-center">
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Estimated Monthly Money Wasted</div>
+          <div id="roi-monthly" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">$1,333 / mo</div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+          <div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Payback Period</div>
+          <div id="roi-payback" class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">
+            This kit pays for itself in 35 minutes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive "Before / Execution / Output" Preview Tabs -->
+    <section id="preview" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Inspect Before You Buy</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">Before / Execution / Output</h2>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          <button type="button" onclick="switchTab('before', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+            1. Before (Webhook Input)
+          </button>
+          <button type="button" onclick="switchTab('exec', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">
+            2. Execution Log
+          </button>
+          <button type="button" onclick="switchTab('output', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">
+            3. Final Output
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-800 bg-[#0D1117] text-slate-100 shadow-lg">
+        <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span id="tab-filename" class="font-mono">mock-payload.json</span>
+          <span class="text-emerald-400 font-semibold">● n8n 2.17+ Verified</span>
+        </div>
+        <pre id="tab-before" class="tab-panel p-5 text-xs sm:text-sm font-mono overflow-x-auto text-sky-300 leading-relaxed">{
+  &quot;message_id&quot;: &quot;WA-881&quot;,
+  &quot;from&quot;: &quot;+919000000005&quot;,
+  &quot;text&quot;: &quot;Hi, I want pricing for your agency automation package.&quot;
+}
+</pre>
+        <pre id="tab-exec" class="tab-panel hidden p-5 text-xs sm:text-sm font-mono overflow-x-auto text-emerald-300 leading-relaxed">[00:00.04] ✓ Webhook Trigger          -&gt; 200 OK (payload validated)
+[00:00.12] ✓ CONFIG Node              -&gt; Loaded 6 environment parameters
+[00:00.28] ✓ Deduplicate (Sheets)     -&gt; New message_id confirmed
+[00:01.14] ✓ OpenAI JSON Scorer       -&gt; lead_score: 92, intent: high_ticket_buy
+[00:01.58] ✓ Meta WhatsApp Cloud API  -&gt; Reply sent (retryOnFail: true)
+[00:01.82] ✓ Google Sheets Upsert     -&gt; Row #412 updated
+[00:01.90] ✓ Execution Finished       -&gt; 0 errors</pre>
+        <pre id="tab-output" class="tab-panel hidden p-5 text-xs sm:text-sm font-mono overflow-x-auto text-amber-200 leading-relaxed">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;lead_score&quot;: 92,
+  &quot;intent&quot;: &quot;high_ticket_buy&quot;,
+  &quot;whatsapp_reply_sent&quot;: true,
+  &quot;sheet_row_updated&quot;: 412,
+  &quot;error_alerts_triggered&quot;: 0
+}</pre>
+      </div>
+    </section>
+
+    <!-- 3. 3-Tier Price Anchor Grid -->
+    <section id="pricing" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Transparent Pricing</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Choose Your Deployment Path</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Tier 1: Single Kit -->
+        <div class="rounded-2xl border-2 border-emerald-500 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-lg">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tier 1 • Self-Serve</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">Most Popular</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Single Production Kit</h3>
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white" data-gumroad-field="price">$29</div>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>✓ Full <code>workflow.json</code> + CONFIG node</li>
+              <li>✓ <code>mock-payload.json</code> &amp; <code>manifest.json</code></li>
+              <li>✓ Step-by-step <code>SETUP_GUIDE.pdf</code></li>
+              <li>✓ Built-in Error Trigger &amp; retry logic</li>
+            </ul>
+          </div>
+          <div class="pt-6 space-y-2">
+            <button data-gumroad-action="buy" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+              Buy Single Kit (<span data-gumroad-field="price">$29</span>)
+            </button>
+            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+              Instant .ZIP download • Tested on n8n 2.17+ • Zero monthly retainer
+            </p>
+          </div>
+        </div>
+
+        <!-- Tier 2: Full Agency Pack / Storefront -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Tier 2 • Full Catalog</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Full Agency Pack / Storefront</h3>
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white">8+ Kits</div>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>✓ Browse all production n8n workflows</li>
+              <li>✓ Includes Free $0+ Lead Logger kit</li>
+              <li>✓ Sales, Support, Ops &amp; AI Agents</li>
+              <li>✓ Commercial agency reuse ready</li>
+            </ul>
+          </div>
+          <div class="pt-6">
+            <a href="https://anoops.gumroad.com" class="block w-full text-center py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm transition">
+              Browse Full Storefront →
+            </a>
+          </div>
+        </div>
+
+        <!-- Tier 3: 48-Hr DFY Install -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-white p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Tier 3 • Done-For-You</span>
+            <h3 class="text-lg font-bold">48-Hr DFY Workspace Install</h3>
+            <div class="text-3xl font-extrabold">$199 <span class="text-sm font-normal text-slate-400">/ ₹10,000</span></div>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li>✓ We deploy directly into your n8n</li>
+              <li>✓ Your API keys, Sheets &amp; alerts wired</li>
+              <li>✓ Live end-to-end test in 48 hours</li>
+              <li>✓ Zero monthly retainer, 100% yours</li>
+            </ul>
+          </div>
+          <div class="pt-6">
+            <a href="https://www.linkedin.com/in/an-oops/" target="_blank" rel="noopener" class="block w-full text-center py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+              Book 48-Hr Install →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "Buy This If / Skip This If" Anti-Hype Box + Exact Prerequisites Strip -->
+    <section id="fit" class="space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Exact Prerequisites (API Keys Needed)</div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">n8n &gt;= 1.60.0 (Tested on 2.17+)</span>
+<span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">OpenAI API Key</span>
+<span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">Meta WhatsApp Cloud API Token</span>
+<span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">Google Sheets OAuth2</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 space-y-3">
+          <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-300">✓ Buy This If…</h3>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <li>• You run an agency or SMB and want a tested, import-ready n8n system today.</li>
+<li>• You want built-in deduplication, retryOnFail, and Telegram/Slack error alerts.</li>
+<li>• You prefer a 1-time purchase with zero monthly SaaS markups.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-6 space-y-3">
+          <h3 class="text-base font-bold text-rose-700 dark:text-rose-300">✕ Skip This If…</h3>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <li>• You do not have an n8n instance (self-hosted or n8n Cloud).</li>
+<li>• You expect a hosted SaaS app instead of an n8n workflow .ZIP.</li>
+<li>• You are unwilling to paste 2–3 API keys into the central CONFIG node.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    AgentLaunch • Production-Ready n8n Systems • <a href="https://anoops.gumroad.com" class="underline hover:text-emerald-500">anoops.gumroad.com</a>
+  </footer>
+
+</div>
+
+<script>
+  // Auto Dark/Light Mode (default dark inside Gumroad iframe)
+  (function initTheme() {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (prefersDark || true) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+
+  function toggleTheme() {
+    document.documentElement.classList.toggle('dark');
+  }
+
+  // Interactive ROI Calculator
+  const KIT_PRICE_NUM = 29;
+  function calcROI() {
+    const tasks = parseInt(document.getElementById('roi-tasks').value, 10) || 40;
+    const rate = parseInt(document.getElementById('roi-rate').value, 10) || 50;
+    document.getElementById('roi-tasks-val').textContent = tasks + ' tasks';
+    document.getElementById('roi-rate-val').textContent = '$' + rate + '/hr';
+
+    // Assume 10 mins saved per task, 4.33 weeks/month
+    const hoursPerMonth = (tasks * 10 / 60) * 4.33;
+    const monthlyWasted = Math.round(hoursPerMonth * rate);
+    document.getElementById('roi-monthly').textContent = '$' + monthlyWasted.toLocaleString() + ' / mo';
+
+    const price = KIT_PRICE_NUM > 0 ? KIT_PRICE_NUM : 19;
+    const paybackMinutes = Math.max(5, Math.round((price / Math.max(1, rate)) * 60));
+    document.getElementById('roi-payback').textContent = 'This kit pays for itself in ' + paybackMinutes + ' minutes.';
+  }
+  calcROI();
+
+  // Interactive Before / Execution / Output Tabs
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('tab-' + tab).classList.remove('hidden');
+
+    const names = { before: 'mock-payload.json', exec: 'n8n-execution.log', output: 'expected-output.json' };
+    document.getElementById('tab-filename').textContent = names[tab] || 'preview';
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+      b.classList.add('text-slate-600', 'dark:text-slate-300');
+    });
+    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+  }
+</script>
+</body>
+</html>
