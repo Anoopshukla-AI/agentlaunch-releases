@@ -13,7 +13,7 @@
       --ink: #111111;
       --muted: #5C5C56;
       --line: #D4D2C8;
-      --accent: #FF4F00;
+      --accent: #D93D00;
     }
     html.dark {
       --bg: #0A0A0A;
@@ -67,7 +67,7 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-7xl mx-auto">
+  <main id="top" class="max-w-7xl mx-auto border-x" style="border-color: var(--line);">
 
     <!-- Asymmetric Editorial Hero -->
     <section class="grid grid-cols-1 lg:grid-cols-12 line-b">
@@ -114,6 +114,14 @@
             </div>
           </dl>
         </div>
+        <div class="p-6 line-b">
+          <div class="mono text-[11px] uppercase muted">INCLUDED IN EVERY ZIP</div>
+          <ul class="mt-3 space-y-2 text-xs muted">
+            <li>• Clean workflow.json + Error Trigger</li>
+            <li>• mock-payload.json for instant testing</li>
+            <li>• Step-by-step SETUP_GUIDE.pdf</li>
+          </ul>
+        </div>
         <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="p-6 block hover:bg-[#FF4F00]/5 transition">
           <div class="mono text-[11px] uppercase accent-text font-bold">START FREE ($0+)</div>
           <div class="mt-1 font-bold text-base">Webhook-to-Sheets Lead Logger</div>
@@ -134,10 +142,10 @@
         <input id="kit-search" type="search" oninput="applyFilters()" placeholder="FILTER BY KEYWORD..." class="mono text-xs px-3 py-2 line-all surface w-full md:w-64 focus:outline-none focus:border-[#FF4F00]" />
       </div>
 
-      <div id="kit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      <div id="kit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style="background: var(--line);">
 
         <!-- 01 -->
-        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Sales &amp; WhatsApp" data-search="whatsapp multimodal ai sales closer n8n kit 13 nodes openai google sheets">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="Sales &amp; WhatsApp" data-search="whatsapp multimodal ai sales closer n8n kit 13 nodes openai google sheets">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>01 // SALES &amp; WHATSAPP</span>
@@ -156,7 +164,7 @@
         </article>
 
         <!-- 02 -->
-        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="multi-channel support triage auto-drafting bot slack vip tickets 11 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="Operations" data-search="multi-channel support triage auto-drafting bot slack vip tickets 11 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>02 // OPERATIONS</span>
@@ -175,7 +183,7 @@
         </article>
 
         <!-- 03 -->
-        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="n8n agency maintenance error-alerting retainer kit slack telegram failed executions 10 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="AI Agents" data-search="n8n agency maintenance error-alerting retainer kit slack telegram failed executions 10 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>03 // AI AGENTS</span>
@@ -194,7 +202,7 @@
         </article>
 
         <!-- 04 -->
-        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="5-second client onboarding n8n pipeline google drive folder slack channel invoice paid 11 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="Operations" data-search="5-second client onboarding n8n pipeline google drive folder slack channel invoice paid 11 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>04 // OPERATIONS</span>
@@ -213,7 +221,7 @@
         </article>
 
         <!-- 05 -->
-        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="ai bulk resume screener job-match scorer pdf docx google sheets 12 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="AI Agents" data-search="ai bulk resume screener job-match scorer pdf docx google sheets 12 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>05 // AI AGENTS</span>
@@ -232,7 +240,7 @@
         </article>
 
         <!-- 06 -->
-        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="automated podcast youtube show-notes newsletter generator timestamps audio 12 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="AI Agents" data-search="automated podcast youtube show-notes newsletter generator timestamps audio 12 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>06 // AI AGENTS</span>
@@ -251,7 +259,7 @@
         </article>
 
         <!-- 07 -->
-        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Sales &amp; WhatsApp" data-search="stripe-to-slack real-time revenue churn pulse mrr payment webhook 10 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="Sales &amp; WhatsApp" data-search="stripe-to-slack real-time revenue churn pulse mrr payment webhook 10 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>07 // SALES &amp; WHATSAPP</span>
@@ -270,7 +278,7 @@
         </article>
 
         <!-- 08 -->
-        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="ai brand mention weekly seo digest config node">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="AI Agents" data-search="ai brand mention weekly seo digest config node">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>08 // AI AGENTS</span>
@@ -289,7 +297,7 @@
         </article>
 
         <!-- 09 -->
-        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="instant webhook-to-sheets lead logger free starter json payload 6 nodes">
+        <article class="kit-card p-6 flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="background: var(--bg);" data-cat="Operations" data-search="instant webhook-to-sheets lead logger free starter json payload 6 nodes">
           <div>
             <div class="flex items-center justify-between mono text-[11px] muted mb-3">
               <span>09 // FREE STARTER</span>
@@ -307,6 +315,10 @@
           </div>
         </article>
 
+      </div>
+      <div id="kit-empty" class="hidden p-12 text-center surface">
+        <div class="mono text-xs uppercase muted">NO MATCHING KITS FOUND</div>
+        <button type="button" onclick="resetFilters()" class="mt-4 accent-bg mono text-xs font-bold uppercase px-5 py-2.5 cursor-pointer">RESET FILTERS</button>
       </div>
     </section>
 
@@ -459,11 +471,21 @@
 
   function applyFilters() {
     var q = (document.getElementById('kit-search').value || '').trim().toLowerCase();
+    var visible = 0;
     document.querySelectorAll('.kit-card').forEach(function (card) {
       var catMatch = activeCat === 'All' || card.dataset.cat === activeCat;
       var textMatch = !q || (card.dataset.search || '').includes(q);
-      card.classList.toggle('hidden', !(catMatch && textMatch));
+      var show = catMatch && textMatch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
     });
+    var emptyEl = document.getElementById('kit-empty');
+    if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+  }
+  function resetFilters() {
+    document.getElementById('kit-search').value = '';
+    var allBtn = document.querySelector('.cat-tab');
+    if (allBtn) filterCat('All', allBtn);
   }
 
   function submitFollow(e) {
