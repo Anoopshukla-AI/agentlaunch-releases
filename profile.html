@@ -1,488 +1,490 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgentLaunch: n8n 2.17.3 Workflow Kits</title>
+  <title>Anoops — n8n 2.17.3 Workflow Systems</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
-  <style>body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    :root {
+      --bg: #F4F3EE;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #5C5C56;
+      --line: #D4D2C8;
+      --accent: #FF4F00;
+    }
+    html.dark {
+      --bg: #0A0A0A;
+      --surface: #121212;
+      --ink: #F5F5F4;
+      --muted: #8E8E93;
+      --line: #242424;
+      --accent: #FF4F00;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .line-b { border-bottom: 1px solid var(--line); }
+    .line-t { border-top: 1px solid var(--line); }
+    .line-r { border-right: 1px solid var(--line); }
+    .line-all { border: 1px solid var(--line); }
+    .surface { background: var(--surface); }
+    .muted { color: var(--muted); }
+    .accent-bg { background: var(--accent); color: #FFFFFF; }
+    .accent-bg:hover { background: #E04400; }
+    .accent-text { color: var(--accent); }
+    input[type="range"] { accent-color: #FF4F00; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 antialiased">
-<div id="app-root" class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 antialiased">
+<body class="antialiased selection:bg-[#FF4F00] selection:text-white">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <a href="#top" class="font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-        AgentLaunch
+  <!-- Top Utility Bar -->
+  <header class="sticky top-0 z-40 line-b" style="background: var(--bg);">
+    <div class="max-w-7xl mx-auto px-5 h-12 flex items-center justify-between gap-4 text-xs mono">
+      <a href="#top" class="font-bold tracking-tight uppercase flex items-center gap-2">
+        <span class="inline-block w-2 h-2 accent-bg"></span>
+        ANOOPS // N8N SYSTEMS
       </a>
-      <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-300">
-        <a href="#savings" class="hover:text-emerald-500">Savings Calculator</a>
-        <a href="#catalog" class="hover:text-emerald-500">Kits (9)</a>
-        <a href="#compare" class="hover:text-emerald-500">Specs</a>
-        <a href="#dfy" class="hover:text-emerald-500">48-Hr DFY Install</a>
+      <nav class="hidden md:flex items-center gap-6 muted uppercase">
+        <a href="#catalog" class="hover:text-[#FF4F00]">01 Catalog (09)</a>
+        <a href="#calculator" class="hover:text-[#FF4F00]">02 Cost Math</a>
+        <a href="#dfy" class="hover:text-[#FF4F00]">03 DFY Install</a>
+        <a href="#updates" class="hover:text-[#FF4F00]">04 Updates</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" onclick="toggleTheme()" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">
-          ☀️/🌙
+      <div class="flex items-center gap-3">
+        <button id="theme-btn" type="button" onclick="toggleTheme()" class="line-all px-2.5 py-1 uppercase hover:border-[#FF4F00] cursor-pointer">
+          LIGHT
         </button>
-        <a href="#catalog" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
-          Browse Kits
+        <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="accent-bg px-3 py-1 font-bold uppercase">
+          FREE KIT ($0)
         </a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+  <main id="top" class="max-w-7xl mx-auto">
 
-    <!-- Hero -->
-    <section class="text-center max-w-3xl mx-auto space-y-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold tracking-wide">
-        TESTED ON N8N 2.17.3 • SELF-HOSTED JSON KITS
+    <!-- Asymmetric Editorial Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 line-b">
+      <div class="lg:col-span-8 p-6 sm:p-10 lg:p-14 lg:border-r" style="border-color: var(--line);">
+        <div class="mono text-xs uppercase muted tracking-wider mb-5">
+          INDEX // VERIFIED ON N8N 2.17.3 (SELF-HOSTED &amp; CLOUD)
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[0.98] max-w-2xl">
+          Importable n8n workflows that run on the first try.
+        </h1>
+        <p class="mt-6 text-base sm:text-lg muted max-w-xl leading-relaxed">
+          Built by Anoop for agencies and ops teams. Every ZIP ships with clean JSON, a single CONFIG node, mock test data, error alerts, and a step-by-step PDF.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3 mono text-xs uppercase">
+          <a href="#catalog" class="accent-bg px-6 py-3.5 font-bold tracking-wide">
+            BROWSE 09 KITS &darr;
+          </a>
+          <a href="#dfy" class="line-all px-6 py-3.5 font-bold tracking-wide hover:border-[#FF4F00]">
+            48-HR DFY INSTALL — $199
+          </a>
+        </div>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-        n8n 2.17.3 Workflow Kits. Import and Run in 5 Minutes.
-      </h1>
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-        Every ZIP includes workflow.json, a central CONFIG node, mock-payload.json, manifest.json, and SETUP_GUIDE.pdf.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <a href="#catalog" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20">
-          Browse 9 n8n Kits
+
+      <!-- Right Spec Ledger -->
+      <aside class="lg:col-span-4 flex flex-col justify-between surface">
+        <div class="p-6 line-b">
+          <div class="mono text-[11px] uppercase muted">STANDARD PACKAGE SPEC</div>
+          <dl class="mt-4 space-y-3 mono text-xs">
+            <div class="flex justify-between gap-4 pb-2 line-b">
+              <dt class="muted">N8N BUILD</dt>
+              <dd class="font-bold">v2.17.3 CLI QA</dd>
+            </div>
+            <div class="flex justify-between gap-4 pb-2 line-b">
+              <dt class="muted">FILES INCLUDED</dt>
+              <dd class="font-bold">JSON + MOCK + PDF</dd>
+            </div>
+            <div class="flex justify-between gap-4 pb-2 line-b">
+              <dt class="muted">SECRETS SETUP</dt>
+              <dd class="font-bold">1 CENTRAL CONFIG</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="muted">DFY CAPACITY</dt>
+              <dd class="font-bold accent-text">2 SLOTS / WEEK</dd>
+            </div>
+          </dl>
+        </div>
+        <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="p-6 block hover:bg-[#FF4F00]/5 transition">
+          <div class="mono text-[11px] uppercase accent-text font-bold">START FREE ($0+)</div>
+          <div class="mt-1 font-bold text-base">Webhook-to-Sheets Lead Logger</div>
+          <div class="mt-1 text-xs muted">6-node starter kit to verify our build quality before paying. &rarr;</div>
         </a>
-        <a href="#dfy" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm transition">
-          $199 Done-For-You 48-Hr Setup
-        </a>
+      </aside>
+    </section>
+
+    <!-- 01. Engineering Index Catalog -->
+    <section id="catalog" class="line-b">
+      <div class="p-5 sm:px-8 line-b flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-5 mono text-xs uppercase" id="cat-tabs">
+          <button type="button" onclick="filterCat('All', this)" class="cat-tab pb-1 border-b-2 border-[#FF4F00] font-bold cursor-pointer">ALL [09]</button>
+          <button type="button" onclick="filterCat('AI Agents', this)" class="cat-tab pb-1 border-b-2 border-transparent muted hover:text-[#FF4F00] cursor-pointer">AI AGENTS [04]</button>
+          <button type="button" onclick="filterCat('Sales & WhatsApp', this)" class="cat-tab pb-1 border-b-2 border-transparent muted hover:text-[#FF4F00] cursor-pointer">SALES &amp; WHATSAPP [02]</button>
+          <button type="button" onclick="filterCat('Operations', this)" class="cat-tab pb-1 border-b-2 border-transparent muted hover:text-[#FF4F00] cursor-pointer">OPERATIONS [03]</button>
+        </div>
+        <input id="kit-search" type="search" oninput="applyFilters()" placeholder="FILTER BY KEYWORD..." class="mono text-xs px-3 py-2 line-all surface w-full md:w-64 focus:outline-none focus:border-[#FF4F00]" />
+      </div>
+
+      <div id="kit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- 01 -->
+        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Sales &amp; WhatsApp" data-search="whatsapp multimodal ai sales closer n8n kit 13 nodes openai google sheets">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>01 // SALES &amp; WHATSAPP</span>
+              <span>13 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/1dc9kpj8wplx0tebm0lhk849dri1" alt="WhatsApp Multimodal AI Sales Closer n8n Kit" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">WhatsApp Multimodal AI Sales Closer</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Scores inbound WhatsApp leads 0 to 100 via OpenAI JSON and writes qualified rows to Google Sheets (~$0.002/run).</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$29</span>
+            <a href="https://anoops.gumroad.com/l/whatsapp-multimodal-sales-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="multi-channel support triage auto-drafting bot slack vip tickets 11 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>02 // OPERATIONS</span>
+              <span>11 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/v58vh9lploj9dof7fxlebh452py7" alt="Multi-Channel Support Triage & Auto-Drafting Bot" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">Multi-Channel Support Triage &amp; Auto-Drafting Bot</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Classifies incoming support tickets by urgency, drafts replies automatically, and escalates VIPs to Slack.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$29</span>
+            <a href="https://anoops.gumroad.com/l/support-triage-bot-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="n8n agency maintenance error-alerting retainer kit slack telegram failed executions 10 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>03 // AI AGENTS</span>
+              <span>10 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/j6q3gjmw48eyyzsu4tofxzr7lr7y" alt="n8n Agency Maintenance & Error-Alerting Retainer Kit" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">Agency Maintenance &amp; Error-Alerting Retainer Kit</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Catches failed workflow executions and posts the exact failing node name and error trace to Slack or Telegram.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$29</span>
+            <a href="https://anoops.gumroad.com/l/agency-error-alerting-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="5-second client onboarding n8n pipeline google drive folder slack channel invoice paid 11 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>04 // OPERATIONS</span>
+              <span>11 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/ur1g8x2e6vwaefo27co514yfdjzj" alt="5-Second Client Onboarding n8n Pipeline" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">5-Second Client Onboarding Pipeline</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Triggers when an invoice is paid to provision a client Google Drive folder, Slack channel, and welcome email.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$24</span>
+            <a href="https://anoops.gumroad.com/l/client-onboarding-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="ai bulk resume screener job-match scorer pdf docx google sheets 12 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>05 // AI AGENTS</span>
+              <span>12 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/4rtwyycbrrbv22soasz8n56cm6nd" alt="AI Bulk Resume Screener & Job-Match Scorer" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">AI Bulk Resume Screener &amp; Job-Match Scorer</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Parses PDF and DOCX resumes in bulk, scores candidates against your job spec, and ranks them in Google Sheets.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$19</span>
+            <a href="https://anoops.gumroad.com/l/ai-resume-screener-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="automated podcast youtube show-notes newsletter generator timestamps audio 12 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>06 // AI AGENTS</span>
+              <span>12 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/ogj9ng09eb1vg393abpjeixrvxrh" alt="Automated Podcast/YouTube Show-Notes & Newsletter Generator" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">Podcast / YouTube Show-Notes &amp; Newsletter Generator</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Turns raw episode audio or transcripts into formatted timestamps, key takeaways, and a ready-to-send newsletter draft.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$19</span>
+            <a href="https://anoops.gumroad.com/l/podcast-show-notes-n8n" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="kit-card p-6 line-b md:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Sales &amp; WhatsApp" data-search="stripe-to-slack real-time revenue churn pulse mrr payment webhook 10 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>07 // SALES &amp; WHATSAPP</span>
+              <span>10 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/ysiebxits0ueca5r5wv7rkeiyr4m" alt="Stripe-to-Slack Real-Time Revenue & Churn Pulse" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">Stripe-to-Slack Revenue &amp; Churn Pulse</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Listens to Stripe webhooks and posts clean MRR additions, failed charges, and cancellations straight to Slack.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$19</span>
+            <a href="https://anoops.gumroad.com/l/ohfnqq" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="kit-card p-6 line-b lg:border-r flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="AI Agents" data-search="ai brand mention weekly seo digest config node">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>08 // AI AGENTS</span>
+              <span>10 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/wrgmv7pzuf32pfxbs96p8vgodycr" alt="AI Brand Mention & Weekly SEO Digest" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">AI Brand Mention &amp; Weekly SEO Digest</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Monitors web mentions for your target keywords, summarizes sentiment via LLM, and delivers a weekly digest.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold">$15</span>
+            <a href="https://anoops.gumroad.com/l/qclunf" class="font-bold uppercase hover:text-[#FF4F00]">INSPECT KIT &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 09 -->
+        <article class="kit-card p-6 line-b flex flex-col justify-between hover:bg-[#FF4F00]/[0.03] transition" style="border-color: var(--line);" data-cat="Operations" data-search="instant webhook-to-sheets lead logger free starter json payload 6 nodes">
+          <div>
+            <div class="flex items-center justify-between mono text-[11px] muted mb-3">
+              <span>09 // FREE STARTER</span>
+              <span>06 NODES</span>
+            </div>
+            <div class="aspect-video overflow-hidden line-all mb-4 bg-black">
+              <img src="https://public-files.gumroad.com/t9cujj0zs4onln8fqaaamgxw8rya" alt="Instant Webhook-to-Sheets Lead Logger" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-lg font-bold tracking-tight leading-snug">Webhook-to-Sheets Lead Logger</h2>
+            <p class="mt-2 text-xs muted leading-relaxed">Validates incoming JSON webhooks, appends rows to Google Sheets with 3x retry, and fires Telegram error alerts.</p>
+          </div>
+          <div class="mt-6 pt-4 line-t flex items-center justify-between mono text-xs">
+            <span class="text-base font-bold accent-text">$0+</span>
+            <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="font-bold uppercase hover:text-[#FF4F00]">GET FREE &rarr;</a>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- 1. Interactive Zapier/Make vs. n8n Savings Calculator -->
-    <section id="savings" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-1.5 max-w-md">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Zapier / Make vs. Self-Hosted n8n</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Calculate Your Annual SaaS Savings</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Compare your current monthly task bill against a $12/mo self-hosted n8n VPS.</p>
-        </div>
-        <div class="flex-1 grid sm:grid-cols-2 gap-5">
-          <div class="space-y-2">
-            <div class="flex justify-between text-xs font-semibold">
-              <label for="sav-runs">Monthly workflow runs</label>
-              <span id="sav-runs-val" class="text-emerald-600 dark:text-emerald-400">25,000 runs</span>
-            </div>
-            <input id="sav-runs" type="range" min="2000" max="200000" step="1000" value="25000" oninput="calcSavings()" class="w-full accent-emerald-600 cursor-pointer" />
-          </div>
-          <div class="space-y-2">
-            <div class="flex justify-between text-xs font-semibold">
-              <label for="sav-bill">Current Zapier/Make bill ($/mo)</label>
-              <span id="sav-bill-val" class="text-emerald-600 dark:text-emerald-400">$149/mo</span>
-            </div>
-            <input id="sav-bill" type="range" min="29" max="1000" step="10" value="149" oninput="calcSavings()" class="w-full accent-emerald-600 cursor-pointer" />
-          </div>
-        </div>
+    <!-- 02. Working Zapier vs. Self-Hosted n8n Cost Calculator -->
+    <section id="calculator" class="grid grid-cols-1 lg:grid-cols-12 line-b">
+      <div class="lg:col-span-5 p-6 sm:p-10 lg:border-r" style="border-color: var(--line);">
+        <div class="mono text-[11px] uppercase muted">02 // COST MATH</div>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight">Zapier / Make Tax vs. Self-Hosted n8n</h2>
+        <p class="mt-3 text-sm muted leading-relaxed">
+          Move the sliders to compare per-task SaaS pricing against a fixed $12/month VPS running unlimited n8n workflows.
+        </p>
       </div>
-      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-4 items-center">
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">Self-Hosted n8n VPS Cost</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">$12 / mo <span class="text-xs font-normal text-slate-500">(unlimited runs)</span></div>
+      <div class="lg:col-span-7 p-6 sm:p-10 surface flex flex-col justify-between gap-6">
+        <div class="grid sm:grid-cols-2 gap-6 mono text-xs">
+          <div>
+            <div class="flex justify-between mb-2">
+              <label for="sav-runs" class="muted uppercase">Monthly Runs</label>
+              <span id="sav-runs-val" class="font-bold">25,000</span>
+            </div>
+            <input id="sav-runs" type="range" min="2000" max="200000" step="1000" value="25000" oninput="onRunsChange()" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <label for="sav-bill" class="muted uppercase">Current SaaS Bill</label>
+              <span id="sav-bill-val" class="font-bold">$149/mo</span>
+            </div>
+            <input id="sav-bill" type="range" min="29" max="1200" step="10" value="149" oninput="calcSavings()" class="w-full cursor-pointer" />
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-          <div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Estimated Annual Savings</div>
-          <div id="sav-annual" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">$1,644 / year saved</div>
+        <div class="grid sm:grid-cols-3 gap-4 pt-5 line-t mono">
+          <div>
+            <div class="text-[11px] muted uppercase">N8N VPS COST</div>
+            <div class="text-xl font-bold mt-1">$12/mo</div>
+          </div>
+          <div>
+            <div class="text-[11px] muted uppercase">COST / 1K RUNS</div>
+            <div id="sav-per-k" class="text-xl font-bold mt-1">$5.96 &rarr; $0.48</div>
+          </div>
+          <div>
+            <div class="text-[11px] accent-text uppercase font-bold">ANNUAL SAVINGS</div>
+            <div id="sav-annual" class="text-2xl font-bold accent-text mt-1">$1,644/yr</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Choose Your Path 3-Card Router -->
-    <section class="grid md:grid-cols-3 gap-5">
-      <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/60 transition space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Path 1 • Free Starter</span>
-        <div class="text-xl font-extrabold text-slate-900 dark:text-white">$0+ Lead Logger</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300">6-node Webhook-to-Sheets logger with SETUP_GUIDE.pdf.</p>
-        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1">Get Free Kit →</div>
-      </a>
-      <a href="#catalog" class="p-6 rounded-2xl border-2 border-emerald-500 bg-white dark:bg-slate-900 hover:bg-emerald-500/5 transition space-y-2 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Path 2 • Production Kits</span>
-        <div class="text-xl font-extrabold text-slate-900 dark:text-white">$19 to $39 One-Time</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300">10 to 13-node workflows for Sales, Support, Ops, and AI Agents.</p>
-        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1">Browse 9 Kits ↓</div>
-      </a>
-      <a href="#dfy" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-white hover:border-amber-400 transition space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Path 3 • Done-For-You</span>
-        <div class="text-xl font-extrabold">$199 / ₹10,000</div>
-        <p class="text-xs text-slate-300">We install any kit into your n8n workspace with your API keys in 48 hours.</p>
-        <div class="text-xs font-bold text-amber-400 pt-1">See 48-Hr Install ↓</div>
-      </a>
-    </section>
-
-    <!-- 3. Live Search + Working Category Pills + Catalog -->
-    <section id="catalog" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" id="cat-pills">
-          <button type="button" onclick="filterCat('All', this)" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white">All (9)</button>
-          <button type="button" onclick="filterCat('AI Agents', this)" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AI Agents (4)</button>
-          <button type="button" onclick="filterCat('Sales & WhatsApp', this)" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Sales &amp; WhatsApp (2)</button>
-          <button type="button" onclick="filterCat('Operations', this)" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Operations (3)</button>
-        </div>
-        <div class="w-full md:w-72">
-          <input id="kit-search" type="search" oninput="applyFilters()" placeholder="Search kits (e.g. WhatsApp, Stripe, Resume)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+    <!-- 03. Done-For-You 48-Hr Install -->
+    <section id="dfy" class="grid grid-cols-1 lg:grid-cols-12 line-b">
+      <div class="lg:col-span-7 p-6 sm:p-10 lg:border-r" style="border-color: var(--line);">
+        <div class="mono text-[11px] uppercase accent-text font-bold">03 // DONE-FOR-YOU DEPLOYMENT</div>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">$199 / &#8377;10,000 Flat-Fee 48-Hour Install</h2>
+        <p class="mt-3 text-sm muted max-w-xl leading-relaxed">
+          Skip OAuth setup and webhook debugging. Pick any workflow above and I will deploy it directly into your n8n workspace, connect your API keys and Sheets/CRM, and test it end-to-end within 48 hours. You own the workflow 100% with zero monthly retainer.
+        </p>
+        <div class="mt-6">
+          <a href="https://www.linkedin.com/in/an-oops/" target="_blank" rel="noopener" class="inline-block accent-bg mono text-xs font-bold uppercase px-6 py-3.5 tracking-wide">
+            BOOK 1 OF 2 WEEKLY SLOTS &rarr;
+          </a>
         </div>
       </div>
-
-      <div id="kit-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="Sales &amp; WhatsApp" data-search="whatsapp multimodal ai sales closer n8n kit 13-node n8n 2.17.3 workflow. scores inbound whatsapp leads 0 to 100 via openai json and logs rows to google sheets (~$0.002/run). sales &amp; whatsapp">
+      <div class="lg:col-span-5 surface divide-y" style="border-color: var(--line);">
+        <div class="p-5 flex gap-4">
+          <span class="mono text-xs font-bold accent-text">01</span>
           <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/1dc9kpj8wplx0tebm0lhk849dri1" alt="WhatsApp Multimodal AI Sales Closer n8n Kit" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sales &amp; WhatsApp</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$29</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">WhatsApp Multimodal AI Sales Closer n8n Kit</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">13-node n8n 2.17.3 workflow. Scores inbound WhatsApp leads 0 to 100 via OpenAI JSON and logs rows to Google Sheets (~$0.002/run).</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
+            <div class="text-sm font-bold">Pick Your Kit</div>
+            <div class="text-xs muted mt-0.5">Select any workflow from the catalog or send your process spec.</div>
           </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/whatsapp-multimodal-sales-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="Sales &amp; WhatsApp" data-search="stripe-to-slack real-time revenue &amp; churn pulse (n8n kit) 10-node n8n 2.17.3 workflow. sends stripe mrr, payment, and churn events to slack via webhook. sales &amp; whatsapp">
+        </div>
+        <div class="p-5 flex gap-4">
+          <span class="mono text-xs font-bold accent-text">02</span>
           <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/ysiebxits0ueca5r5wv7rkeiyr4m" alt="Stripe-to-Slack Real-Time Revenue &amp; Churn Pulse (n8n Kit)" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sales &amp; WhatsApp</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$19</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">Stripe-to-Slack Real-Time Revenue &amp; Churn Pulse (n8n Kit)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">10-node n8n 2.17.3 workflow. Sends Stripe MRR, payment, and churn events to Slack via webhook.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
+            <div class="text-sm font-bold">15-Minute Credential Handoff</div>
+            <div class="text-xs muted mt-0.5">Connect your n8n Cloud or Docker instance and target Sheet/CRM.</div>
           </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/ohfnqq" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="AI Agents" data-search="automated podcast/youtube show-notes &amp; newsletter generator (n8n kit) 12-node n8n 2.17.3 workflow. converts podcast or youtube audio into timestamps and a newsletter draft. ai agents">
+        </div>
+        <div class="p-5 flex gap-4">
+          <span class="mono text-xs font-bold accent-text">03</span>
           <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/ogj9ng09eb1vg393abpjeixrvxrh" alt="Automated Podcast/YouTube Show-Notes &amp; Newsletter Generator (n8n Kit)" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AI Agents</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$19</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">Automated Podcast/YouTube Show-Notes &amp; Newsletter Generator (n8n Kit)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">12-node n8n 2.17.3 workflow. Converts podcast or YouTube audio into timestamps and a newsletter draft.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
+            <div class="text-sm font-bold">Live in 48 Hours</div>
+            <div class="text-xs muted mt-0.5">Delivered with live execution proof and a quick walkthrough video.</div>
           </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/podcast-show-notes-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="Operations" data-search="multi-channel support triage &amp; auto-drafting bot (n8n kit) 11-node n8n 2.17.3 workflow. classifies support tickets by urgency, drafts replies, and routes vips to slack. operations">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/v58vh9lploj9dof7fxlebh452py7" alt="Multi-Channel Support Triage &amp; Auto-Drafting Bot (n8n Kit)" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Operations</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$29</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">Multi-Channel Support Triage &amp; Auto-Drafting Bot (n8n Kit)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">11-node n8n 2.17.3 workflow. Classifies support tickets by urgency, drafts replies, and routes VIPs to Slack.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/support-triage-bot-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="AI Agents" data-search="ai brand mention &amp; weekly seo digest n8n 2.17.3 workflow with a central config node, mock-payload.json, and setup_guide.pdf. ai agents">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/wrgmv7pzuf32pfxbs96p8vgodycr" alt="AI Brand Mention &amp; Weekly SEO Digest" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AI Agents</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$15</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">AI Brand Mention &amp; Weekly SEO Digest</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">n8n 2.17.3 workflow with a central CONFIG node, mock-payload.json, and SETUP_GUIDE.pdf.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/qclunf" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="AI Agents" data-search="ai bulk resume screener &amp; job-match scorer (n8n kit) 12-node n8n 2.17.3 workflow. parses pdf/docx resumes, scores them against your job description, and writes to google sheets. ai agents">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/4rtwyycbrrbv22soasz8n56cm6nd" alt="AI Bulk Resume Screener &amp; Job-Match Scorer (n8n Kit)" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AI Agents</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$19</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">AI Bulk Resume Screener &amp; Job-Match Scorer (n8n Kit)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">12-node n8n 2.17.3 workflow. Parses PDF/DOCX resumes, scores them against your job description, and writes to Google Sheets.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/ai-resume-screener-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="Operations" data-search="instant webhook-to-sheets lead logger (free n8n) 6-node n8n 2.17.3 starter kit ($0+). captures any json webhook payload and appends a row to google sheets. operations">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/t9cujj0zs4onln8fqaaamgxw8rya" alt="Instant Webhook-to-Sheets Lead Logger (Free n8n)" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Operations</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$0+</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">Instant Webhook-to-Sheets Lead Logger (Free n8n)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">6-node n8n 2.17.3 starter kit ($0+). Captures any JSON webhook payload and appends a row to Google Sheets.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/webhook-to-sheets-free" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="Operations" data-search="5-second client onboarding n8n pipeline 11-node n8n 2.17.3 workflow. creates a google drive folder and slack channel when an invoice is paid. operations">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/ur1g8x2e6vwaefo27co514yfdjzj" alt="5-Second Client Onboarding n8n Pipeline" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Operations</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$24</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">5-Second Client Onboarding n8n Pipeline</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">11-node n8n 2.17.3 workflow. Creates a Google Drive folder and Slack channel when an invoice is paid.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/client-onboarding-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
-        <article class="kit-card group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden flex flex-col justify-between hover:border-emerald-500/60 transition shadow-sm" data-cat="AI Agents" data-search="n8n agency maintenance &amp; error-alerting retainer kit 10-node n8n 2.17.3 workflow. catches failed executions and posts the exact node name and error trace to slack or telegram. ai agents">
-          <div>
-            <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://public-files.gumroad.com/j6q3gjmw48eyyzsu4tofxzr7lr7y" alt="n8n Agency Maintenance &amp; Error-Alerting Retainer Kit" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-            </div>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AI Agents</span>
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">$29</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">n8n Agency Maintenance &amp; Error-Alerting Retainer Kit</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">10-node n8n 2.17.3 workflow. Catches failed executions and posts the exact node name and error trace to Slack or Telegram.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Error Trigger</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">mock-payload.json</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">SETUP_GUIDE.pdf</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="https://anoops.gumroad.com/l/agency-error-alerting-n8n" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-xs transition">
-              Inspect Kit →
-            </a>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Free Templates vs. Production Kits Comparison Table -->
-    <section id="compare" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 overflow-hidden">
-      <div class="p-6 border-b border-slate-200 dark:border-slate-800">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Free YouTube Templates vs. AgentLaunch Kits</h2>
+    <!-- 04. Native Email Capture -->
+    <section id="updates" class="p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 line-b surface">
+      <div>
+        <div class="mono text-[11px] uppercase muted">04 // RELEASE LOG</div>
+        <h2 class="mt-1 text-xl font-bold tracking-tight">Get new n8n kits and free starter templates by email.</h2>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
-            <tr>
-              <th class="p-4 font-bold">Feature</th>
-              <th class="p-4 font-bold text-slate-500">Random Free Templates</th>
-              <th class="p-4 font-bold text-emerald-600 dark:text-emerald-400">AgentLaunch Kits</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-            <tr><td class="p-4 font-medium">n8n 2.17.3 Local QA Verified</td><td class="p-4 text-slate-500">✕ Untested</td><td class="p-4 text-emerald-600 dark:text-emerald-400 font-semibold">✓ Live execution verified</td></tr>
-            <tr><td class="p-4 font-medium">Central CONFIG Node</td><td class="p-4 text-slate-500">✕ Hardcoded URLs</td><td class="p-4 text-emerald-600 dark:text-emerald-400 font-semibold">✓ 1-place setup</td></tr>
-            <tr><td class="p-4 font-medium">mock-payload.json</td><td class="p-4 text-slate-500">✕ Guesswork</td><td class="p-4 text-emerald-600 dark:text-emerald-400 font-semibold">✓ Included for instant test</td></tr>
-            <tr><td class="p-4 font-medium">SETUP_GUIDE.pdf</td><td class="p-4 text-slate-500">✕ No docs</td><td class="p-4 text-emerald-600 dark:text-emerald-400 font-semibold">✓ Step-by-step PDF</td></tr>
-          </tbody>
-        </table>
+      <div class="w-full md:w-auto">
+        <form onsubmit="submitFollow(event)" class="flex flex-col sm:flex-row gap-2">
+          <input id="follow-email" type="email" required placeholder="you@company.com" class="mono text-xs px-4 py-3 line-all w-full sm:w-64 focus:outline-none focus:border-[#FF4F00]" style="background: var(--bg);" />
+          <button type="submit" class="accent-bg mono text-xs font-bold uppercase px-6 py-3 cursor-pointer">SUBSCRIBE</button>
+        </form>
+        <p id="follow-msg" class="mono text-[11px] mt-2 hidden"></p>
       </div>
-    </section>
-
-    <!-- 5. Dedicated #dfy Section + Native gumroad:follow Email Capture -->
-    <section id="dfy" class="rounded-2xl bg-slate-900 text-white p-6 sm:p-10 space-y-6 border border-slate-800">
-      <div class="max-w-2xl space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Done-For-You Deployment</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">$199 / ₹10,000 Done-For-You 48-Hr Install</h2>
-        <p class="text-sm text-slate-300">Pick any kit and we will deploy it into your n8n workspace with your credentials, Sheets/CRM, and error alerts wired in 48 hours.</p>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700"><div class="font-bold text-amber-400">1. Pick Your Kit</div><div class="text-slate-300 mt-1">Choose any workflow from our catalog above.</div></div>
-        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700"><div class="font-bold text-amber-400">2. 15-Min Handoff</div><div class="text-slate-300 mt-1">Share your n8n workspace and API keys securely.</div></div>
-        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700"><div class="font-bold text-amber-400">3. Live in 48 Hours</div><div class="text-slate-300 mt-1">Tested end-to-end with zero monthly retainer.</div></div>
-      </div>
-      <a href="https://www.linkedin.com/in/an-oops/" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
-        Book 1 of 2 Weekly Slots →
-      </a>
-    </section>
-
-    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8 text-center space-y-4">
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Get New n8n Kits and Free Templates in Your Inbox</h2>
-      <form onsubmit="submitFollow(event)" class="max-w-md mx-auto flex gap-2">
-        <input id="follow-email" type="email" required placeholder="you@company.com" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-white" />
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition">Subscribe</button>
-      </form>
-      <p id="follow-msg" class="text-xs text-slate-500 dark:text-slate-400 hidden"></p>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
-    AgentLaunch • Verified n8n 2.17.3 Systems • anoops.gumroad.com
+  <footer class="max-w-7xl mx-auto px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 mono text-[11px] muted uppercase">
+    <span>ANOOPS // N8N 2.17.3 WORKFLOW SYSTEMS</span>
+    <span>ANOOPS.GUMROAD.COM</span>
   </footer>
 
-</div>
-
 <script>
-  (function initTheme() {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (prefersDark || true) {
-      document.documentElement.classList.add('dark');
-    }
-  })();
-
+  function updateThemeLabel() {
+    var btn = document.getElementById('theme-btn');
+    if (btn) btn.textContent = document.documentElement.classList.contains('dark') ? 'LIGHT' : 'DARK';
+  }
   function toggleTheme() {
     document.documentElement.classList.toggle('dark');
+    updateThemeLabel();
+  }
+  updateThemeLabel();
+
+  function onRunsChange() {
+    var runs = parseInt(document.getElementById('sav-runs').value, 10) || 25000;
+    var estBill = Math.min(1200, Math.max(29, Math.round((runs / 1000) * 6)));
+    document.getElementById('sav-bill').value = estBill;
+    calcSavings();
   }
 
   function calcSavings() {
-    const runs = parseInt(document.getElementById('sav-runs').value, 10) || 25000;
-    const bill = parseInt(document.getElementById('sav-bill').value, 10) || 149;
-    document.getElementById('sav-runs-val').textContent = runs.toLocaleString() + ' runs';
+    var runs = parseInt(document.getElementById('sav-runs').value, 10) || 25000;
+    var bill = parseInt(document.getElementById('sav-bill').value, 10) || 149;
+    document.getElementById('sav-runs-val').textContent = runs.toLocaleString();
     document.getElementById('sav-bill-val').textContent = '$' + bill + '/mo';
-    const annualSavings = Math.max(0, (bill - 12) * 12);
-    document.getElementById('sav-annual').textContent = '$' + annualSavings.toLocaleString() + ' / year saved';
+    var saasPerK = (bill / (runs / 1000)).toFixed(2);
+    var n8nPerK = (12 / (runs / 1000)).toFixed(2);
+    document.getElementById('sav-per-k').textContent = '$' + saasPerK + ' -> $' + n8nPerK;
+    var annual = Math.max(0, (bill - 12) * 12);
+    document.getElementById('sav-annual').textContent = '$' + annual.toLocaleString() + '/yr';
   }
   calcSavings();
 
-  let activeCat = 'All';
+  var activeCat = 'All';
   function filterCat(cat, btn) {
     activeCat = cat;
-    document.querySelectorAll('.cat-pill').forEach(b => {
-      b.classList.remove('bg-emerald-600', 'text-white');
-      b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+    document.querySelectorAll('.cat-tab').forEach(function (b) {
+      b.classList.remove('border-[#FF4F00]', 'font-bold');
+      b.classList.add('border-transparent', 'muted');
     });
-    btn.classList.add('bg-emerald-600', 'text-white');
-    btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+    btn.classList.add('border-[#FF4F00]', 'font-bold');
+    btn.classList.remove('border-transparent', 'muted');
     applyFilters();
   }
 
   function applyFilters() {
-    const q = (document.getElementById('kit-search').value || '').trim().toLowerCase();
-    document.querySelectorAll('.kit-card').forEach(card => {
-      const catMatch = activeCat === 'All' || card.dataset.cat === activeCat;
-      const textMatch = !q || (card.dataset.search || '').includes(q);
+    var q = (document.getElementById('kit-search').value || '').trim().toLowerCase();
+    document.querySelectorAll('.kit-card').forEach(function (card) {
+      var catMatch = activeCat === 'All' || card.dataset.cat === activeCat;
+      var textMatch = !q || (card.dataset.search || '').includes(q);
       card.classList.toggle('hidden', !(catMatch && textMatch));
     });
   }
 
   function submitFollow(e) {
     e.preventDefault();
-    const email = document.getElementById('follow-email').value.trim();
+    var email = document.getElementById('follow-email').value.trim();
     if (!email) return;
-    const requestId = 'follow_' + Date.now();
-    parent.postMessage({ type: 'gumroad:follow', email: email, requestId: requestId }, '*');
-    const msg = document.getElementById('follow-msg');
-    msg.textContent = 'Subscribing...';
-    msg.classList.remove('hidden');
+    parent.postMessage({ type: 'gumroad:follow', email: email, requestId: 'follow_' + Date.now() }, '*');
+    var msg = document.getElementById('follow-msg');
+    msg.textContent = 'SUBSCRIBING...';
+    msg.className = 'mono text-[11px] mt-2 muted';
   }
 
-  window.addEventListener('message', function(event) {
+  window.addEventListener('message', function (event) {
     if (event.data && event.data.type === 'gumroad:follow:result') {
-      const msg = document.getElementById('follow-msg');
-      msg.classList.remove('hidden');
+      var msg = document.getElementById('follow-msg');
       if (event.data.success) {
-        msg.textContent = '✓ Subscribed! Watch your inbox for new n8n kits.';
-        msg.className = 'text-xs text-emerald-500 font-semibold';
+        msg.textContent = 'SUBSCRIBED. WATCH YOUR INBOX FOR NEW KITS.';
+        msg.className = 'mono text-[11px] mt-2 accent-text font-bold';
       } else {
-        msg.textContent = event.data.error || 'Could not subscribe. Please try again.';
-        msg.className = 'text-xs text-rose-500 font-semibold';
+        msg.textContent = event.data.message || 'COULD NOT SUBSCRIBE. TRY AGAIN.';
+        msg.className = 'mono text-[11px] mt-2 text-red-500 font-bold';
       }
     }
   });
